@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function GET(
   _request: Request,
@@ -7,7 +7,7 @@ export async function GET(
 ) {
   try {
     const { jobId } = await params;
-    const supabase = await createClient();
+    const supabase = createAdminClient();
 
     const { data: job, error } = await supabase
       .from("scrape_jobs")

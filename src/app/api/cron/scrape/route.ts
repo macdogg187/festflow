@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { scrapeOfficialHtml } from "@/lib/scrapers/official-html";
 import { scrapeOfficialImage } from "@/lib/scrapers/official-image";
 import { scrapeBandsintown } from "@/lib/scrapers/bandsintown";
@@ -14,7 +14,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const results: { festival: string; sets_approved: number; discrepancies: number }[] = [];
 
   const { data: festivals } = await supabase

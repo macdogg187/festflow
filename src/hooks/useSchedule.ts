@@ -50,7 +50,9 @@ export function useSchedule(activeDay: FestivalDay, festivalId?: string) {
           .eq("festival_id", festivalId)
           .order("start_time", { ascending: true });
 
-        if (!error && data) {
+        if (error) {
+          console.error("Failed to load sets:", error.message);
+        } else if (data) {
           setAllSets(data as FestivalSet[]);
         }
       } catch {}
